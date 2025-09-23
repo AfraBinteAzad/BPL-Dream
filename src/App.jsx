@@ -59,7 +59,9 @@ style={{ backgroundImage: `url(${bgimage})`}}>
     </div>
   </div>
 </div>
-<Suspense>
+<Suspense fallback={
+  <span className="loading loading-spinner loading-xl"></span>
+}>
 <AvailablePlayers playerspromise={playerspromise}></AvailablePlayers>
 </Suspense>
 <SelectedPlayers></SelectedPlayers>
