@@ -1,0 +1,122 @@
+[
+  {
+    "player_image": "https://i.ibb.co.com/1G2Mt44Y/download.jpg",
+    "player_name": "Shakib Al Hasan",
+    "player_country": "Bangladesh",
+    "player_role": "All-Rounder",
+    "rating": 95,
+    "batting_style": "Left-hand Bat",
+    "bowling_style": "Slow Left-arm Orthodox",
+    "price": 150000
+  },
+  {
+    "player_image": "https://i.ibb.co.com/PZrcDGX3/download-1.jpg",
+    "player_name": "Tamim Iqbal",
+    "player_country": "Bangladesh",
+    "player_role": "Batsman",
+    "rating": 90,
+    "batting_style": "Left-hand Bat",
+    "bowling_style": "Right-arm Offbreak",
+    "price": 130000
+  },
+  {
+    "player_image": "https://i.ibb.co.com/5hJdgsjq/download-2.jpg",
+    "player_name": "Andre Russell",
+    "player_country": "West Indies",
+    "player_role": "All-Rounder",
+    "rating": 94,
+    "batting_style": "Right-hand Bat",
+    "bowling_style": "Right-arm Fast",
+    "price": 180000
+  },
+  {
+    "player_image": "https://i.ibb.co.com/GQ12ktL9/images.jpg",
+    "player_name": "Mustafizur Rahman",
+    "player_country": "Bangladesh",
+    "player_role": "Bowler",
+    "rating": 88,
+    "batting_style": "Left-hand Bat",
+    "bowling_style": "Left-arm Fast Medium",
+    "price": 120000
+  },
+  {
+    "player_image": "https://i.ibb.co.com/23BsSTnm/download-3.jpg",
+    "player_name": "Mushfiqur Rahim",
+    "player_country": "Bangladesh",
+    "player_role": "Wicket-Keeper Batsman",
+    "rating": 89,
+    "batting_style": "Right-hand Bat",
+    "bowling_style": "N/A",
+    "price": 125000
+  },
+  {
+    "player_image": "https://i.ibb.co.com/zWkMrvNK/download-4.jpg",
+    "player_name": "Mahmudullah Riyad",
+    "player_country": "Bangladesh",
+    "player_role": "All-Rounder",
+    "rating": 87,
+    "batting_style": "Right-hand Bat",
+    "bowling_style": "Right-arm Offbreak",
+    "price": 110000
+  },
+  {
+    "player_image": "https://i.ibb.co.com/WW9Zh1rQ/download-5.jpg",
+    "player_name": "Colin Munro",
+    "player_country": "New Zealand",
+    "player_role": "Batsman",
+    "rating": 86,
+    "batting_style": "Left-hand Bat",
+    "bowling_style": "Right-arm Medium",
+    "price": 135000
+  },
+  {
+    "player_image": "https://i.ibb.co.com/rKyRrkL9/download-6.jpg",
+    "player_name": "Imtiaz Hossain",
+    "player_country": "Bangladesh",
+    "player_role": "Bowler",
+    "rating": 75,
+    "batting_style": "Right-hand Bat",
+    "bowling_style": "Right-arm Fast Medium",
+    "price": 80000
+  },
+  {
+    "player_image": "https://i.ibb.co.com/wFzHm3vR/download-7.jpg",
+    "player_name": "Kieron Pollard",
+    "player_country": "West Indies",
+    "player_role": "All-Rounder",
+    "rating": 92,
+    "batting_style": "Right-hand Bat",
+    "bowling_style": "Right-arm Medium",
+    "price": 170000
+  },
+  {
+    "player_image": "https://i.ibb.co.com/gbXwtr0d/download-8.jpg",
+    "player_name": "Rashid Khan",
+    "player_country": "Afghanistan",
+    "player_role": "Bowler",
+    "rating": 96,
+    "batting_style": "Right-hand Bat",
+    "bowling_style": "Right-arm Legbreak Googly",
+    "price": 190000
+  },
+  {
+    "player_image": "https://i.ibb.co.com/3VpXHHn/download-9.jpg",
+    "player_name": "Afif Hossain",
+    "player_country": "Bangladesh",
+    "player_role": "All-Rounder",
+    "rating": 82,
+    "batting_style": "Left-hand Bat",
+    "bowling_style": "Right-arm Offbreak",
+    "price": 100000
+  },
+  {
+    "player_image": "https://i.ibb.co.com/ymPQFc6c/unnamed.jpg",
+    "player_name": "Ben Cutting",
+    "player_country": "Australia",
+    "player_role": "All-Rounder",
+    "rating": 84,
+    "batting_style": "Right-hand Bat",
+    "bowling_style": "Right-arm Fast Medium",
+    "price": 115000
+  }
+]
