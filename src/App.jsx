@@ -3,12 +3,22 @@ import navimg from "./assets/logo.png"
 import dollar from "./assets/dollar.png"
 import bgimage from "./assets/bg-shadow.png"
 import banner from "./assets/banner-main.png"
-function App() {
-  
+import { Suspense, useState } from 'react'
+import AvailablePlayers from './Components/AvailablePlayers/AvailablePlayers'
+import SelectedPlayers from './Components/SelectedPlayers/SelectedPlayers'
 
+const fetchPlayers = async () => {
+  const res = await fetch("./players.json");
+  return res.json();
+};
+
+
+function App() {
+  const [select,setselect]=useState(0)
+  const playerspromise=fetchPlayers()
   return (
     <>
-  <div className="navbar max-w-[1200px] mx-auto bg-base-100 shadow-sm">
+<div className="navbar max-w-[1200px] mx-auto bg-base-100 shadow-sm">
   <div className="flex-1">
     <a className="text-xl">
       <img className='w-11' src={navimg} alt="" />
@@ -33,20 +43,27 @@ style={{ backgroundImage: `url(${bgimage})`}}>
  <img src={banner} alt="" className='w-30 md:w-40 p-3 mt-7'/>
  <p className='font-bold text-white text-center text-2xl md:text-3xl p-3'>Assemble Your Ultimate Dream 11 Cricket Team</p>
  <p className='font-light text-white p-2'>Beyond Boundaries Beyond Limits</p>
- <button
-  className="p-2 mb-7 mt-2
-             rounded-[20px] 
-             bg-[#E7FE29]    
-             text-black 
-             text-[10px]
-             font-semibold
-             hover:scale-105"
->
+<div className='mt-3 mb-7 border-1 border-[#E7FE29] rounded-3xl'>
+  <button className="p-2 m-0.5 rounded-[20px] bg-[#E7FE29]  text-black text-[10px] font-semibold hover:scale-105">
   Claim Free Credit
 </button>
+</div>
 
 </div>
-    </>
+<div className='navbar max-w-[1200px] mx-auto bg-base-100  mt-3.5'>
+  <div className='flex justify-between w-full'>
+    <p className='font-bold text-[20px] md:text-2xl'>Available Players</p>
+    <div className='flex justify-center gap-1.5 items-center'>
+    <button className='bg-[#E7FE29]  text-black p-2  px-3 rounded-[10px] hover:scale-105'>Available</button>
+    <button className='shadow-sm text-gray-500 p-2 px-3 rounded-[10px] hover:scale-105'>Selected ({select})</button>
+    </div>
+  </div>
+</div>
+<Suspense>
+<AvailablePlayers playerspromise={playerspromise}></AvailablePlayers>
+</Suspense>
+<SelectedPlayers></SelectedPlayers>
+</>
   )
 }
 
