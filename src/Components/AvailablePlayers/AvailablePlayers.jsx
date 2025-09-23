@@ -15,7 +15,7 @@ export default function AvailablePlayers({playerspromise}) {
     <figure>
     <img
       src={player["player_image"]}
-      alt="Shoes" className='rounded-2xl w-[200px] h-[200px] md:w-[300px] md:h-[300px]'/>
+      alt="Shoes" className='rounded-2xl w-[200px] h-[200px] md:w-[300px] md:h-[300px] object-cover'/>
   </figure>
   <div className="card-body">
     <div className='flex gap-2 m-2'>
