@@ -19,6 +19,25 @@ function App() {
   const [coin,setcoin]=useState(600000000)
   const playerspromise=fetchPlayers()
   const [page,setpage]=useState("Available Players")
+  const [playerbuy,setplayerbuy]=useState([])
+
+  const handlebuy=(buy)=>{
+    const new_buy=[...playerbuy,buy]
+    setplayerbuy(new_buy)
+    //console.log(playerbuy)
+  }
+
+  const handleDeletePlayer = (indexToRemove) => {
+  const updatedPlayers = [...playerbuy];
+  updatedPlayers.splice(indexToRemove, 1);   
+  setplayerbuy(updatedPlayers);
+  const newcount=select-1
+  setselect(newcount);
+  console.log(select)
+};
+
+
+
   const handletoggle=(state)=>{
     if (state){
       settoggle(true)
@@ -28,7 +47,7 @@ function App() {
     }
   }
   const handlechooseplayer=(playerprice)=>{
-      console.log(playerprice)
+      //console.log(playerprice)
       if (coin>=playerprice){
         setcoin(coin-playerprice)
         setselect(select+1)
@@ -45,6 +64,10 @@ function App() {
       setpage(`Selected Players (${select})`)
     }
   }
+  const handlegoBack = () => {
+  setpage("Available Players");
+  settoggle(true);
+};
   return (
     <>
 <div className="navbar max-w-[1200px] mx-auto bg-base-100 shadow-sm">
@@ -81,7 +104,9 @@ style={{ backgroundImage: `url(${bgimage})`}}>
 </div>
 <div className='navbar max-w-[1200px] mx-auto bg-base-100  mt-3.5'>
   <div className='flex justify-between w-full'>
-    <p className='font-bold text-[20px] md:text-2xl'>{page}</p>
+    <p className='font-bold text-[20px] md:text-2xl'>{toggle
+    ? "Available Players"
+    : `Selected Players (${select})`}</p>
     <div className='flex justify-center gap-1.5 items-center'>
    <button
   onClick={() => {handlepage("True");handletoggle(true);}}
@@ -110,8 +135,10 @@ style={{ backgroundImage: `url(${bgimage})`}}>
   toggle===true? <Suspense fallback={
   <span className="loading loading-spinner loading-xl"></span>
 }>
-<AvailablePlayers playerspromise={playerspromise} handlechooseplayer={handlechooseplayer}></AvailablePlayers>
-</Suspense>: <Suspense fallback={<span className='className="loading loading-spinner loading-xl'></span>}><SelectedPlayers></SelectedPlayers></Suspense>
+<AvailablePlayers playerspromise={playerspromise} handlechooseplayer={handlechooseplayer} handlebuy={handlebuy}></AvailablePlayers>
+</Suspense>: 
+<Suspense fallback={<span className='className="loading loading-spinner loading-xl'></span>}>
+<SelectedPlayers playerbuy={playerbuy} handleDeletePlayer={handleDeletePlayer} handlegoBack={handlegoBack}></SelectedPlayers></Suspense>
 }
 
 </>

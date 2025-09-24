@@ -1,9 +1,9 @@
 import React, { use } from 'react'
 import profile from "../../assets/profile.png"
 import flag from "../../assets/flag.png"
-export default function AvailablePlayers({playerspromise,handlechooseplayer}) {
+export default function AvailablePlayers({playerspromise,handlechooseplayer,handlebuy}) {
   const players=use(playerspromise)
-  console.log(players)
+  //console.log(players)
   return (
     
     <div className='max-w-[1200px] mx-auto bg-base-100 '>
@@ -35,7 +35,7 @@ export default function AvailablePlayers({playerspromise,handlechooseplayer}) {
     </div>
     <div className='flex justify-between items-center w-full'>
       <p className='font-bold text-[15px]'>Price: ${player.price} </p>
-     <button onClick={()=>handlechooseplayer(player.price)} className="btn btn-sm font-bold">Choose PLayer</button>
+     <button onClick={()=>{handlechooseplayer(player.price);handlebuy(player)}} className="btn btn-sm font-bold">Choose PLayer</button>
     </div>
   
     
