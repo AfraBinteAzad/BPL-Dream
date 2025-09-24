@@ -15,7 +15,36 @@ const fetchPlayers = async () => {
 
 function App() {
   const [select,setselect]=useState(0)
+  const [toggle,settoggle]=useState(true)
+  const [coin,setcoin]=useState(600000000)
   const playerspromise=fetchPlayers()
+  const [page,setpage]=useState("Available Players")
+  const handletoggle=(state)=>{
+    if (state){
+      settoggle(true)
+    }
+    else{
+      settoggle(false)
+    }
+  }
+  const handlechooseplayer=(playerprice)=>{
+      console.log(playerprice)
+      if (coin>=playerprice){
+        setcoin(coin-playerprice)
+        setselect(select+1)
+      }
+      else{
+        alert("Not Enough Coin!!")
+      }
+  }
+  const handlepage=(state)=>{
+    if(state=="True"){
+      setpage("Available Players")
+    }
+    else{
+      setpage(`Selected Players (${select})`)
+    }
+  }
   return (
     <>
 <div className="navbar max-w-[1200px] mx-auto bg-base-100 shadow-sm">
@@ -32,7 +61,7 @@ function App() {
       <p>Schedule</p>
     </div>
     <div className="flex gap-1 font-bold">
-    <span>600000000</span>
+    <span>{coin}</span>
     <span>Coin</span>
     <img className='w-6.5' src={dollar} alt="" />
   </div>
@@ -52,19 +81,39 @@ style={{ backgroundImage: `url(${bgimage})`}}>
 </div>
 <div className='navbar max-w-[1200px] mx-auto bg-base-100  mt-3.5'>
   <div className='flex justify-between w-full'>
-    <p className='font-bold text-[20px] md:text-2xl'>Available Players</p>
+    <p className='font-bold text-[20px] md:text-2xl'>{page}</p>
     <div className='flex justify-center gap-1.5 items-center'>
-    <button className='bg-[#E7FE29]  text-black p-2  px-3 rounded-[10px] hover:scale-105'>Available</button>
-    <button className='shadow-sm text-gray-500 p-2 px-3 rounded-[10px] hover:scale-105'>Selected ({select})</button>
+   <button
+  onClick={() => {handlepage("True");handletoggle(true);}}
+  className={`p-3 font-bold rounded-[10px] hover:scale-105 
+    ${page.startsWith("Available")
+      ? "bg-[#E7FE29] text-black"
+      : " text-gray-500 shadow-sm"}`}
+>
+  Available
+</button>
+
+<button 
+  onClick={() =>{handlepage("False");handletoggle(false);}}
+  className={`p-3 font-bold rounded-[10px] hover:scale-105 
+    ${page.startsWith("Selected")
+      ? "bg-[#E7FE29] text-black"
+      : " text-gray-500 shadow-sm"}`}
+>
+  Selected ({select})
+</button>
+
     </div>
   </div>
 </div>
-<Suspense fallback={
+{
+  toggle===true? <Suspense fallback={
   <span className="loading loading-spinner loading-xl"></span>
 }>
-<AvailablePlayers playerspromise={playerspromise}></AvailablePlayers>
-</Suspense>
-<SelectedPlayers></SelectedPlayers>
+<AvailablePlayers playerspromise={playerspromise} handlechooseplayer={handlechooseplayer}></AvailablePlayers>
+</Suspense>: <Suspense fallback={<span className='className="loading loading-spinner loading-xl'></span>}><SelectedPlayers></SelectedPlayers></Suspense>
+}
+
 </>
   )
 }

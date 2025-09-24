@@ -1,7 +1,7 @@
 import React, { use } from 'react'
 import profile from "../../assets/profile.png"
 import flag from "../../assets/flag.png"
-export default function AvailablePlayers({playerspromise}) {
+export default function AvailablePlayers({playerspromise,handlechooseplayer}) {
   const players=use(playerspromise)
   console.log(players)
   return (
@@ -11,7 +11,7 @@ export default function AvailablePlayers({playerspromise}) {
        {
       players.map(player=>
        
-    <div className="card bg-base-100 w-96 shadow-sm p-3">
+    <div key={player.id} className="card bg-base-100 w-96 shadow-sm p-3">
     <figure>
     <img
       src={player["player_image"]}
@@ -35,7 +35,7 @@ export default function AvailablePlayers({playerspromise}) {
     </div>
     <div className='flex justify-between items-center w-full'>
       <p className='font-bold text-[15px]'>Price: ${player.price} </p>
-     <button className="btn btn-sm font-bold">Choose PLayer</button>
+     <button onClick={()=>handlechooseplayer(player.price)} className="btn btn-sm font-bold">Choose PLayer</button>
     </div>
   
     
